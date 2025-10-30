@@ -1,0 +1,13 @@
+{
+    "name": "Viewer",
+    "displayName": "Viewer",
+    "description": "Users with Viewer role can only view resources within their assigned domain. They cannot create, edit, or delete any resources.",
+    "allowDelete": false,
+    "provider": "system",
+    "policies": [
+      {
+        "type": "policy",
+        "name": "ViewerPolicy"
+      }
+    ]
+  }

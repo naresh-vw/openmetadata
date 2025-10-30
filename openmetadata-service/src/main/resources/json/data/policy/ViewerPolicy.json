@@ -1,0 +1,25 @@
+{
+    "name": "ViewerPolicy",
+    "displayName": "Viewer Policy",
+    "fullyQualifiedName": "ViewerPolicy",
+    "description": "Policy for Viewer role - can only view resources, no editing or creation allowed",
+    "enabled": true,
+    "allowDelete": false,
+    "provider": "system",
+    "rules": [
+      {
+        "name": "ViewerPolicy-ViewRule",
+        "description": "Allow viewing all resources",
+        "resources": ["All"],
+        "operations": ["ViewAll"],
+        "effect": "allow"
+      },
+      {
+        "name": "ViewerPolicy-DenyEditRule",
+        "description": "Deny all edit operations",
+        "resources": ["All"],
+        "operations": ["EditAll", "Create", "Delete"],
+        "effect": "deny"
+      }
+    ]
+  }

@@ -1,0 +1,13 @@
+{
+  "name": "Author",
+  "displayName": "Author",
+  "description": "Users with Author role can view all resources, edit metadata (except domain), and create resources within their assigned domain. They cannot delete resources or edit domain information.",
+  "allowDelete": false,
+  "provider": "system",
+  "policies": [
+    {
+      "type": "policy",
+      "name": "AuthorPolicy"
+    }
+  ]
+}

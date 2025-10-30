@@ -1,0 +1,19 @@
+{
+  "name": "DomainEditRestrictionPolicy",
+  "displayName": "Domain Edit Restriction Policy",
+  "fullyQualifiedName": "DomainEditRestrictionPolicy",
+  "description": "This Policy restricts domain editing operations to admin users only. Non-admin users cannot change the domain of any resource.",
+  "enabled": true,
+  "allowDelete": true,
+  "provider": "user",
+  "rules": [
+    {
+      "name": "DomainEditRestrictionRule",
+      "description": "Restrict domain editing to admin users only",
+      "effect": "deny",
+      "resources": ["All"],
+      "operations": ["EditDomain"],
+      "condition": "!isAdmin()"
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+    "$id": "https://open-metadata.org/schema/entity/services/connections/database/common/gcpCloudSqlConfig.json",
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "title": "GCP Cloud SQL Configuration",
+    "description": "GCP Cloud SQL Database Connection Config with Workload Identity Federation",
+    "type": "object",
+    "javaType": "org.openmetadata.schema.services.connections.database.common.GcpCloudSqlConfig",
+    "properties": {
+        "gcpConfig": {
+            "title": "GCP Credentials Configuration",
+            "description": "GCP credentials for Cloud SQL authentication",
+            "$ref": "../../../../../security/credentials/gcpCredentials.json"
+        },
+        "cloudSqlInstance": {
+            "title": "Cloud SQL Instance",
+            "description": "Cloud SQL instance connection string in format: PROJECT_ID:REGION:INSTANCE_NAME",
+            "type": "string",
+            "pattern": "^[a-z0-9-]+:[a-z0-9-]+:[a-z0-9-]+$"
+        },
+        "usePrivateIP": {
+            "title": "Use Private IP",
+            "description": "Whether to use private IP for Cloud SQL connection",
+            "type": "boolean",
+            "default": false
+        },
+        "enableIAMDatabaseAuthentication": {
+            "title": "Enable IAM Database Authentication",
+            "description": "Enable IAM database authentication for Cloud SQL",
+            "type": "boolean",
+            "default": true
+        },
+        "databaseUser": {
+            "title": "Database User",
+            "description": "Database user for IAM authentication (format: user@project.iam)",
+            "type": "string"
+        },
+        "connectionTimeout": {
+            "title": "Connection Timeout",
+            "description": "Connection timeout in seconds",
+            "type": "integer",
+            "default": 30
+        },
+        "sslMode": {
+            "title": "SSL Mode",
+            "description": "SSL mode for Cloud SQL connection",
+            "type": "string",
+            "enum": ["disable", "allow", "prefer", "require", "verify-ca", "verify-full"],
+            "default": "require"
+        }
+    },
+    "additionalProperties": false,
+    "required": [
+        "gcpConfig",
+        "cloudSqlInstance"
+    ]
+}

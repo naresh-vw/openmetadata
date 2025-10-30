@@ -1,0 +1,29 @@
+#please verify before use this Dockerfile -> changed the version from 1.7.0 to 1.10.3 without verifying
+
+# Base image from the right version
+
+FROM docker.getcollate.io/openmetadata/ingestion:1.10.3
+
+# Use the same workdir as the ingestion image
+WORKDIR /ingestion
+USER airflow
+
+# Copy your custom built ingestion wheel (v1.10.3.x)
+# Ensure this wheel is built from your updated source code (after merging changes)
+COPY dist/openmetadata_ingestion-1.10.3.0-py3-none-any.whl .
+
+# Optionally update pip (newer pip handles dependency resolution better)
+RUN pip install --upgrade pip
+
+# Reinstall your custom ingestion package to override the base image version
+RUN pip install --force-reinstall --no-deps openmetadata_ingestion-1.10.3.0-py3-none-any.whl
+
+# (Optional) If your custom code depends on specific Airflow version constraints
+# you can uncomment and use the constraints link matching your Airflow version.
+# Example for Airflow 2.10.5 and Python 3.10:
+# RUN pip install "openmetadata-managed-apis~=1.10.3" \
+#     --constraint "https://raw.githubusercontent.com/apache/airflow/constraints-2.10.5/constraints-3.10.txt"
+
+# Default command (same as base image)
+CMD ["python", "-m", "metadata", "ingest"]
+

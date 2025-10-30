@@ -1,0 +1,46 @@
+{
+    "name": "AuthorPolicy",
+    "displayName": "Author Policy",
+    "fullyQualifiedName": "AuthorPolicy",
+    "description": "Policy for Author role - can view, edit metadata (except domain), and create resources, but cannot delete",
+    "enabled": true,
+    "allowDelete": false,
+    "provider": "system",
+    "rules": [
+      {
+        "name": "AuthorPolicy-ViewRule",
+        "description": "Allow viewing all resources",
+        "resources": ["All"],
+        "operations": ["ViewAll"],
+        "effect": "allow"
+      },
+      {
+        "name": "AuthorPolicy-CreateRule",
+        "description": "Allow creating resources",
+        "resources": ["All"],
+        "operations": ["Create"],
+        "effect": "allow"
+      },
+      {
+        "name": "AuthorPolicy-EditRule",
+        "description": "Allow editing metadata except domain",
+        "resources": ["All"],
+        "operations": ["EditDescription", "EditDisplayName", "EditTags", "EditOwners", "EditTier", "EditGlossaryTerms", "EditLineage", "EditTests", "EditQueries", "EditSampleData", "EditDataProfile", "EditStatus", "EditCustomFields", "EditTeams", "EditUsers", "EditRole", "EditPolicy", "EditReviewers", "EditEntityRelationship", "EditLifeCycle", "EditKnowledgePanel", "EditPage", "EditIngestionPipelineStatus"],
+        "effect": "allow"
+      },
+      {
+        "name": "AuthorPolicy-DenyDomainEditRule",
+        "description": "Deny domain editing (already covered by your existing DomainEditRestrictionPolicy)",
+        "resources": ["All"],
+        "operations": ["EditDomain"],
+        "effect": "deny"
+      },
+      {
+        "name": "AuthorPolicy-DenyDeleteRule",
+        "description": "Deny deleting resources",
+        "resources": ["All"],
+        "operations": ["Delete"],
+        "effect": "deny"
+      }
+    ]
+  }
